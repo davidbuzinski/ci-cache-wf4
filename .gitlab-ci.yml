@@ -1,0 +1,12 @@
+include:
+- component: $CI_SERVER_FQDN/mathworks/components/matlab/build@~latest
+  inputs:
+    build_options: -outputCache
+
+build:
+  cache:
+    - key: matlab-buildtool-$CI_COMMIT_REF_SLUG
+      fallback_keys:
+        - matlab-buildtool-$CI_DEFAULT_BRANCH
+      paths:
+        - .buildtool/

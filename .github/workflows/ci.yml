@@ -1,0 +1,26 @@
+name: Build with cache
+on: [push]
+
+jobs:
+  build:
+    name: MATLAB Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: matlab-actions/setup-matlab@v3
+        with:
+          release: latest-including-prerelease
+          cache: true
+
+      - uses: actions/cache@v6
+        with:
+          path: .buildtool
+          key: matlab-buildtool-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            matlab-buildtool-${{ runner.os }}-${{ github.ref_name }}-
+            matlab-buildtool-${{ runner.os }}-main-
+
+      - uses: matlab-actions/run-build@v3
+        with:
+          build-options: -outputCache
